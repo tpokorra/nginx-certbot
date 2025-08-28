@@ -5,7 +5,12 @@ if ! [ -x "$(command -v docker-compose)" ]; then
   exit 1
 fi
 
-domains=(example.org www.example.org)
+if [ -z "$1" ]; then
+    echo 'Error: pass domain name as parameter' >&2
+    exit 1
+fi
+
+domains=($1)
 rsa_key_size=4096
 data_path="./data/certbot"
 email="" # Adding a valid address is strongly recommended
